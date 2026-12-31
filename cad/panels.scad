@@ -91,8 +91,8 @@ module doorway_ply_vcarve_2d() {
     doorway_panel_vcarve_2d(panel_w, ply_h);
 }
 
-module doorway_ply_3d(ply_color = col_ply_ext) {
-    marine_ply_panel_3d(sheet_thickness, ply_color = ply_color, engrave = true) {
+module doorway_ply_3d(ply_color = col_ply_ext, engrave = true) {
+    marine_ply_panel_3d(sheet_thickness, ply_color = ply_color, engrave = engrave) {
         doorway_ply_profile_2d();
         doorway_ply_vcarve_2d();
     }
@@ -112,8 +112,8 @@ module solid_ply_vcarve_2d() {
     solid_large_panel_vcarve_2d(panel_w, ply_h);
 }
 
-module solid_ply_3d(ply_color = col_ply_ext) {
-    marine_ply_panel_3d(sheet_thickness, ply_color = ply_color, engrave = true) {
+module solid_ply_3d(ply_color = col_ply_ext, engrave = true) {
+    marine_ply_panel_3d(sheet_thickness, ply_color = ply_color, engrave = engrave) {
         solid_ply_profile_2d();
         solid_ply_vcarve_2d();
     }
@@ -136,8 +136,8 @@ module tunnel_ply_vcarve_2d() {
     tunnel_liner_vcarve_2d(panel_w, ply_h);
 }
 
-module tunnel_ply_3d(ply_color = col_ply_int) {
-    marine_ply_panel_3d(sheet_thickness, ply_color = ply_color, engrave = true) {
+module tunnel_ply_3d(ply_color = col_ply_int, engrave = true) {
+    marine_ply_panel_3d(sheet_thickness, ply_color = ply_color, engrave = engrave) {
         tunnel_ply_profile_2d();
         tunnel_ply_vcarve_2d();
     }
@@ -147,8 +147,8 @@ module tunnel_boab_ply_vcarve_2d() {
     tunnel_boab_vcarve_2d(panel_w, ply_h);
 }
 
-module tunnel_boab_ply_3d(ply_color = col_ply_int) {
-    marine_ply_panel_3d(sheet_thickness, ply_color = ply_color, engrave = true) {
+module tunnel_boab_ply_3d(ply_color = col_ply_int, engrave = true) {
+    marine_ply_panel_3d(sheet_thickness, ply_color = ply_color, engrave = engrave) {
         tunnel_ply_profile_2d();
         tunnel_boab_ply_vcarve_2d();
     }
@@ -158,8 +158,8 @@ module tunnel_serpent_ply_vcarve_2d() {
     tunnel_serpent_vcarve_2d(panel_w, ply_h);
 }
 
-module tunnel_serpent_ply_3d(ply_color = col_ply_int) {
-    marine_ply_panel_3d(sheet_thickness, ply_color = ply_color, engrave = true) {
+module tunnel_serpent_ply_3d(ply_color = col_ply_int, engrave = true) {
+    marine_ply_panel_3d(sheet_thickness, ply_color = ply_color, engrave = engrave) {
         tunnel_ply_profile_2d();
         tunnel_serpent_ply_vcarve_2d();
     }
@@ -179,8 +179,8 @@ module mini_ply_vcarve_2d(w = 385) {
     mini_panel_vcarve_2d(w, ply_h);
 }
 
-module mini_ply_3d(w = 385, ply_color = col_ply_ext) {
-    marine_ply_panel_3d(sheet_thickness, ply_color = ply_color, engrave = true) {
+module mini_ply_3d(w = 385, ply_color = col_ply_ext, engrave = true) {
+    marine_ply_panel_3d(sheet_thickness, ply_color = ply_color, engrave = engrave) {
         mini_ply_profile_2d(w);
         mini_ply_vcarve_2d(w);
     }

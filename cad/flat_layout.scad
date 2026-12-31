@@ -25,48 +25,52 @@ module sheet_backdrop(w = sheet_w, l = sheet_l) {
             cube([w, l, 1.5]);
 }
 
-// --- SHEET 1: Panel 1 Ext, Panel 1 Int, Panel 10 Ext (485), Panel 11 Ext (485) ---
-translate([0 * sheet_pitch, 0, 0]) {
-    sheet_backdrop();
-    place_large_rot([nest_col1_x, nest_row1_y]) doorway_ply_3d(col_ply_ext);
-    place_large_rot([nest_col2_x, nest_row1_y]) doorway_ply_3d(col_ply_int);
-    translate([sheet_margin, nest_row2_y, 0])
-        mini_ply_3d(slide_mini_w, col_ply_ext);
-    translate([sheet_margin + slide_mini_w + part_gap, nest_row2_y, 0])
-        mini_ply_3d(slide_mini_w, col_ply_ext);
+module flat_layout_sheets(engrave = true) {
+    // --- SHEET 1: Panel 1 Ext, Panel 1 Int, Panel 10 Ext (485), Panel 11 Ext (485) ---
+    translate([0 * sheet_pitch, 0, 0]) {
+        sheet_backdrop();
+        place_large_rot([nest_col1_x, nest_row1_y]) doorway_ply_3d(col_ply_ext, engrave = engrave);
+        place_large_rot([nest_col2_x, nest_row1_y]) doorway_ply_3d(col_ply_int, engrave = engrave);
+        translate([sheet_margin, nest_row2_y, 0])
+            mini_ply_3d(slide_mini_w, col_ply_ext, engrave = engrave);
+        translate([sheet_margin + slide_mini_w + part_gap, nest_row2_y, 0])
+            mini_ply_3d(slide_mini_w, col_ply_ext, engrave = engrave);
+    }
+
+    // --- SHEET 2: Panel 2 Ext, Panel 2 Int, Panel 8 Ext (385), Panel 9 Ext (385), Panel 6 Ext (285) ---
+    translate([1 * sheet_pitch, 0, 0]) {
+        sheet_backdrop();
+        place_large_rot([nest_col1_x, nest_row1_y]) solid_ply_3d(col_ply_ext, engrave = engrave);
+        place_large_rot([nest_col2_x, nest_row1_y]) tunnel_ply_3d(col_ply_int, engrave = engrave);
+        translate([sheet_margin, nest_row2_y, 0])
+            mini_ply_3d(lad_mini_w, col_ply_ext, engrave = engrave);
+        translate([sheet_margin + lad_mini_w + part_gap, nest_row2_y, 0])
+            mini_ply_3d(lad_mini_w, col_ply_ext, engrave = engrave);
+        translate([sheet_margin + 2 * (lad_mini_w + part_gap), nest_row2_y, 0])
+            mini_ply_3d(ramp_mini_w, col_ply_ext, engrave = engrave);
+    }
+
+    // --- SHEET 3: Panel 3 Ext, Panel 3 Int (Boab Grove), Panel 7 Ext (285) ---
+    translate([2 * sheet_pitch, 0, 0]) {
+        sheet_backdrop();
+        place_large_rot([nest_col1_x, nest_row1_y]) solid_ply_3d(col_ply_ext, engrave = engrave);
+        place_large_rot([nest_col2_x, nest_row1_y]) tunnel_boab_ply_3d(col_ply_int, engrave = engrave);
+        translate([sheet_margin, nest_row2_y, 0])
+            mini_ply_3d(ramp_mini_w, col_ply_ext, engrave = engrave);
+    }
+
+    // --- SHEET 4: Panel 4 Ext, Panel 4 Int (Rainbow Serpent) ---
+    translate([3 * sheet_pitch, 0, 0]) {
+        sheet_backdrop();
+        place_large_rot([nest_col1_x, nest_row1_y]) solid_ply_3d(col_ply_ext, engrave = engrave);
+        place_large_rot([nest_col2_x, nest_row1_y]) tunnel_serpent_ply_3d(col_ply_int, engrave = engrave);
+    }
+
+    // --- SHEET 5 (Half-Sheet 1200 x 1500 mm): Panel 5 Ext (Front Upper Railing) ---
+    translate([4 * sheet_pitch, 0, 0]) {
+        sheet_backdrop(w = sheet_w, l = 1500);
+        place_large_rot([nest_col1_x, nest_row1_y]) solid_ply_3d(col_ply_ext, engrave = engrave);
+    }
 }
 
-// --- SHEET 2: Panel 2 Ext, Panel 2 Int, Panel 8 Ext (385), Panel 9 Ext (385), Panel 6 Ext (285) ---
-translate([1 * sheet_pitch, 0, 0]) {
-    sheet_backdrop();
-    place_large_rot([nest_col1_x, nest_row1_y]) solid_ply_3d(col_ply_ext);
-    place_large_rot([nest_col2_x, nest_row1_y]) tunnel_ply_3d(col_ply_int);
-    translate([sheet_margin, nest_row2_y, 0])
-        mini_ply_3d(lad_mini_w, col_ply_ext);
-    translate([sheet_margin + lad_mini_w + part_gap, nest_row2_y, 0])
-        mini_ply_3d(lad_mini_w, col_ply_ext);
-    translate([sheet_margin + 2 * (lad_mini_w + part_gap), nest_row2_y, 0])
-        mini_ply_3d(ramp_mini_w, col_ply_ext);
-}
-
-// --- SHEET 3: Panel 3 Ext, Panel 3 Int (Boab Grove), Panel 7 Ext (285) ---
-translate([2 * sheet_pitch, 0, 0]) {
-    sheet_backdrop();
-    place_large_rot([nest_col1_x, nest_row1_y]) solid_ply_3d(col_ply_ext);
-    place_large_rot([nest_col2_x, nest_row1_y]) tunnel_boab_ply_3d(col_ply_int);
-    translate([sheet_margin, nest_row2_y, 0])
-        mini_ply_3d(ramp_mini_w, col_ply_ext);
-}
-
-// --- SHEET 4: Panel 4 Ext, Panel 4 Int (Rainbow Serpent) ---
-translate([3 * sheet_pitch, 0, 0]) {
-    sheet_backdrop();
-    place_large_rot([nest_col1_x, nest_row1_y]) solid_ply_3d(col_ply_ext);
-    place_large_rot([nest_col2_x, nest_row1_y]) tunnel_serpent_ply_3d(col_ply_int);
-}
-
-// --- SHEET 5 (Half-Sheet 1200 x 1500 mm): Panel 5 Ext (Front Upper Railing) ---
-translate([4 * sheet_pitch, 0, 0]) {
-    sheet_backdrop(w = sheet_w, l = 1500);
-    place_large_rot([nest_col1_x, nest_row1_y]) solid_ply_3d(col_ply_ext);
-}
+flat_layout_sheets(engrave = true);

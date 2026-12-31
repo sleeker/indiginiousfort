@@ -60,4 +60,10 @@ render_iso "$CAD_DIR/assembled.scad"   "$OUT_DIR/assembled.png"
 render_iso "$CAD_DIR/exploded.scad"    "$OUT_DIR/exploded.png"
 render_top "$CAD_DIR/flat_layout.scad" "$OUT_DIR/flat_layout.png"
 
-echo "Done! Rendered 3 static views in '$OUT_DIR/'."
+rendered=3
+if [[ -f "$CAD_DIR/flat_layout_profiles.scad" ]]; then
+  render_top "$CAD_DIR/flat_layout_profiles.scad" "$OUT_DIR/flat_layout_profiles.png"
+  rendered=$((rendered + 1))
+fi
+
+echo "Done! Rendered $rendered static views in '$OUT_DIR/'."
