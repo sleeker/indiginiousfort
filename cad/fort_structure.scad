@@ -60,23 +60,23 @@ module lower_frame(is_doorway = false) {
 
 // --- Lower Wall Sandwich Assembly (Local coords: +Y = outward, -Y = into tunnel) ---
 // tunnel_style: "songline" (back wall), "boab" (left tunnel wall), "serpent" (right tunnel wall)
-module lower_wall_assembly(is_doorway = false, explode_ply = 0, tunnel_style = "songline") {
+module lower_wall_assembly(is_doorway = false, explode_ply = 0, tunnel_style = "songline", engrave = true) {
     // 1. Central 90x45 timber frame (Y = -22.5..+22.5)
     lower_frame(is_doorway = is_doorway);
 
     // 2. Exterior 18 mm Carved Marine Ply (Y = +22.5..+40.5, carved face points +Y outward)
     translate([panel_w / 2, frame_d / 2 + explode_ply, ply_bottom_offset])
         rotate([90, 0, 180])
-            if (is_doorway) doorway_ply_3d(col_ply_ext);
-            else            solid_ply_3d(col_ply_ext);
+            if (is_doorway) doorway_ply_3d(col_ply_ext, engrave = engrave);
+            else            solid_ply_3d(col_ply_ext, engrave = engrave);
 
     // 3. Interior Tunnel 18 mm Carved Marine Ply (Y = -40.5..-22.5, carved face points -Y into tunnel)
     translate([-panel_w / 2, -frame_d / 2 - explode_ply, ply_bottom_offset])
         rotate([90, 0, 0])
-            if (is_doorway)                 doorway_ply_3d(col_ply_int);
-            else if (tunnel_style == "boab")    tunnel_boab_ply_3d(col_ply_int);
-            else if (tunnel_style == "serpent") tunnel_serpent_ply_3d(col_ply_int);
-            else                            tunnel_ply_3d(col_ply_int);
+            if (is_doorway)                     doorway_ply_3d(col_ply_int, engrave = engrave);
+            else if (tunnel_style == "boab")    tunnel_boab_ply_3d(col_ply_int, engrave = engrave);
+            else if (tunnel_style == "serpent") tunnel_serpent_ply_3d(col_ply_int, engrave = engrave);
+            else                                tunnel_ply_3d(col_ply_int, engrave = engrave);
 }
 
 // --- Upper Railing Timber Frame (90 x 45 mm, Z = 600..1200) ---
@@ -109,7 +109,7 @@ module upper_frame(open_w = 0) {
 }
 
 // --- Upper Railing Wall Assembly (+Y = outward) ---
-module upper_wall_assembly(open_w = 0, explode_ply = 0) {
+module upper_wall_assembly(open_w = 0, explode_ply = 0, engrave = true) {
     // 1. Timber framing (Panels 5..11)
     upper_frame(open_w = open_w);
 
@@ -117,17 +117,17 @@ module upper_wall_assembly(open_w = 0, explode_ply = 0) {
     if (open_w == 0) {
         translate([panel_w / 2, frame_d / 2 + explode_ply, deck_h + ply_bottom_offset])
             rotate([90, 0, 180])
-                solid_ply_3d(col_ply_ext);
+                solid_ply_3d(col_ply_ext, engrave = engrave);
     } else {
         side_w = (panel_w - open_w) / 2;
         // Left mini-panel (local X = -panel_w/2 .. -open_w/2)
         translate([-open_w / 2, frame_d / 2 + explode_ply, deck_h + ply_bottom_offset])
             rotate([90, 0, 180])
-                mini_ply_3d(side_w, col_ply_ext);
+                mini_ply_3d(side_w, col_ply_ext, engrave = engrave);
         // Right mini-panel (local X = +open_w/2 .. +panel_w/2)
         translate([panel_w / 2, frame_d / 2 + explode_ply, deck_h + ply_bottom_offset])
             rotate([90, 0, 180])
-                mini_ply_3d(side_w, col_ply_ext);
+                mini_ply_3d(side_w, col_ply_ext, engrave = engrave);
     }
 }
 

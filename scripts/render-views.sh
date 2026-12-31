@@ -61,6 +61,14 @@ render_iso "$CAD_DIR/exploded.scad"    "$OUT_DIR/exploded.png"
 render_top "$CAD_DIR/flat_layout.scad" "$OUT_DIR/flat_layout.png"
 
 rendered=3
+if [[ -f "$CAD_DIR/assembled_plain.scad" ]]; then
+  render_iso "$CAD_DIR/assembled_plain.scad" "$OUT_DIR/assembled_plain.png"
+  rendered=$((rendered + 1))
+fi
+if [[ -f "$CAD_DIR/exploded_plain.scad" ]]; then
+  render_iso "$CAD_DIR/exploded_plain.scad" "$OUT_DIR/exploded_plain.png"
+  rendered=$((rendered + 1))
+fi
 if [[ -f "$CAD_DIR/flat_layout_profiles.scad" ]]; then
   render_top "$CAD_DIR/flat_layout_profiles.scad" "$OUT_DIR/flat_layout_profiles.png"
   rendered=$((rendered + 1))

@@ -11,8 +11,14 @@ Built on the exact structural footprint and play layout of `toddlers-fort-v1` (4
 ### Assembled Model
 ![Assembled Model](renders/assembled.png)
 
+### Assembled Model (Plain Panels, No V-Carve Artwork)
+![Assembled Model Plain](renders/assembled_plain.png)
+
 ### Exploded View
 ![Exploded View](renders/exploded.png)
+
+### Exploded View (Plain Panels, No V-Carve Artwork)
+![Exploded View Plain](renders/exploded_plain.png)
 
 ### All Parts Laid Flat (5 LowRider v4 CNC Sheets)
 ![All Parts Laid Flat](renders/flat_layout.png)
@@ -38,7 +44,7 @@ Built on the exact structural footprint and play layout of `toddlers-fort-v1` (4
 ## Build & Export
 
 ```bash
-# Render all static views (assembled, exploded, flat_layout, flat_layout_profiles)
+# Render all 6 static views (assembled, exploded, flat_layout + plain/profile variants)
 ./scripts/render-views.sh
 
 # Export all 10 LowRider v4 CNC DXF files (Sheets 1–5 profile + V-carve)
