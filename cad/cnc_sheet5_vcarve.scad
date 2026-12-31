@@ -1,0 +1,20 @@
+// ============================================================================
+// cad/cnc_sheet5_vcarve.scad — LowRider v4 CNC Sheet 5 (90 deg V-Carve Pass)
+// Run BEFORE cnc_sheet5_profile.dxf without moving stock! Depth: ~2.0 mm.
+// ============================================================================
+include <params.scad>
+use <panels.scad>
+
+export_2d  = false;
+show_sheet = true;
+
+module place_large_rot_2d(pos) {
+    translate([pos[0] + ply_h, pos[1]]) rotate([0, 0, 90]) children();
+}
+
+module sheet5_vcarve_2d() {
+    place_large_rot_2d([nest_col1_x, nest_row1_y]) solid_ply_vcarve_2d();
+}
+
+if (!export_2d && show_sheet) ghost_lowrider_sheet([sheet_w, 1500], sheet_thickness);
+sheet_panel_extrude(thickness = vcarve_depth, export_2d = export_2d) sheet5_vcarve_2d();
