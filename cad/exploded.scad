@@ -25,11 +25,11 @@ translate([0, 0, 110])
 translate([0, -(755 + explode_wall), 0]) rotate([0, 0, 180])
     lower_wall_assembly(is_doorway = true, explode_ply = explode_ply);
 translate([0,  (755 + explode_wall), 0]) rotate([0, 0,   0])
-    lower_wall_assembly(is_doorway = false, explode_ply = explode_ply);
+    lower_wall_assembly(is_doorway = false, explode_ply = explode_ply, tunnel_style = "songline");
 translate([-(755 + explode_wall), 0, 0]) rotate([0, 0,  90])
-    lower_wall_assembly(is_doorway = false, explode_ply = explode_ply);
+    lower_wall_assembly(is_doorway = false, explode_ply = explode_ply, tunnel_style = "boab");
 translate([ (755 + explode_wall), 0, 0]) rotate([0, 0, -90])
-    lower_wall_assembly(is_doorway = false, explode_ply = explode_ply);
+    lower_wall_assembly(is_doorway = false, explode_ply = explode_ply, tunnel_style = "serpent");
 
 // Upper Level (Toddler Safety Railing) — Lifted & Exploded
 translate([0, -(755 + explode_wall), explode_up_z]) rotate([0, 0, 180])

@@ -54,7 +54,7 @@ Complete Bill of Materials, LowRider v4 CNC sheet nesting schedule, structural t
 | Panel | Location | Qty | Stock & Thickness | Dimensions (`X × Y mm`) | Endmill | V-Carve Artwork |
 | :--- | :--- | :-: | :--- | :--- | :--- | :--- |
 | **Panel 3 Ext** | Left Lower Solid (Exterior, under ladder) | 1 | `18 mm` Marine Ply | `1420 × 565` | `6.35 mm` + `90°` V-bit | Central gathering U-ring + flanking waterholes + songlines |
-| **Panel 3 Int** | Left Lower Solid (Tunnel Interior) | 1 | `18 mm` Marine Ply | `1420 × 565` | `6.35 mm` + `90°` V-bit | Triple connected gathering journey + double river tracks |
+| **Panel 3 Int** | Left Lower Solid (Tunnel Interior — Boab Wall) | 1 | `18 mm` Marine Ply | `1420 × 565` | `6.35 mm` + `90°` V-bit | Kimberley Boab grove (5 bulbous dot-whorl trees, gnarled crowns, dotted earth & fallen boab pods) |
 | **Panel 7 Ext** | Back Upper Ramp Mini-Panel B | 1 | `18 mm` Marine Ply | `285 × 565` | `6.35 mm` + `90°` V-bit | Concentric waterhole motif + top/bottom wavy tracks |
 
 ### Sheet 4 (`1200 × 2400 × 18 mm` — Used: `1154 × 1420 mm`)
@@ -64,7 +64,7 @@ Complete Bill of Materials, LowRider v4 CNC sheet nesting schedule, structural t
 | Panel | Location | Qty | Stock & Thickness | Dimensions (`X × Y mm`) | Endmill | V-Carve Artwork |
 | :--- | :--- | :-: | :--- | :--- | :--- | :--- |
 | **Panel 4 Ext** | Right Lower Solid (Exterior, under slide) | 1 | `18 mm` Marine Ply | `1420 × 565` | `6.35 mm` + `90°` V-bit | Central gathering U-ring + flanking waterholes + songlines |
-| **Panel 4 Int** | Right Lower Solid (Tunnel Interior) | 1 | `18 mm` Marine Ply | `1420 × 565` | `6.35 mm` + `90°` V-bit | Triple connected gathering journey + double river tracks |
+| **Panel 4 Int** | Right Lower Solid (Tunnel Interior — Serpent Wall) | 1 | `18 mm` Marine Ply | `1420 × 565` | `6.35 mm` + `90°` V-bit | Full-length Rainbow Serpent (tapered undulating body, dorsal medallions/bands, eyes & forked tongue, waterholes) |
 
 ### Sheet 5 (`1200 × 1500+ × 18 mm` Half-Sheet or Full Sheet — Used: `565 × 1420 mm`)
 - **V-Carve DXF:** [`exports/dxf/cnc_sheet5_vcarve.dxf`](exports/dxf/cnc_sheet5_vcarve.dxf) (`90°` V-bit, `2.0 mm`)

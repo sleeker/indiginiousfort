@@ -14,7 +14,7 @@ module place_large_rot_2d(pos) {
 
 module sheet4_vcarve_2d() {
     place_large_rot_2d([nest_col1_x, nest_row1_y]) solid_ply_vcarve_2d();
-    place_large_rot_2d([nest_col2_x, nest_row1_y]) tunnel_ply_vcarve_2d();
+    place_large_rot_2d([nest_col2_x, nest_row1_y]) tunnel_serpent_ply_vcarve_2d();
 }
 
 if (!export_2d && show_sheet) ghost_lowrider_sheet([sheet_w, sheet_l], sheet_thickness);

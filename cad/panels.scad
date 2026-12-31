@@ -120,7 +120,10 @@ module solid_ply_3d(ply_color = col_ply_ext) {
 }
 
 // ============================================================================
-// 3. INTERIOR TUNNEL LINER PANEL (Panels 2, 3, 4 Int) — 1420 x 565 mm
+// 3. INTERIOR TUNNEL LINER PANELS (Panels 2, 3, 4 Int) — 1420 x 565 mm
+//    - Panel 2 Int (Back):  Gathering & songline mural (tunnel_ply_*)
+//    - Panel 3 Int (Left):  Kimberley Boab grove mural (tunnel_boab_ply_*)
+//    - Panel 4 Int (Right): Full-length Rainbow Serpent (tunnel_serpent_ply_*)
 // ============================================================================
 module tunnel_ply_profile_2d() {
     difference() {
@@ -137,6 +140,28 @@ module tunnel_ply_3d(ply_color = col_ply_int) {
     marine_ply_panel_3d(sheet_thickness, ply_color = ply_color, engrave = true) {
         tunnel_ply_profile_2d();
         tunnel_ply_vcarve_2d();
+    }
+}
+
+module tunnel_boab_ply_vcarve_2d() {
+    tunnel_boab_vcarve_2d(panel_w, ply_h);
+}
+
+module tunnel_boab_ply_3d(ply_color = col_ply_int) {
+    marine_ply_panel_3d(sheet_thickness, ply_color = ply_color, engrave = true) {
+        tunnel_ply_profile_2d();
+        tunnel_boab_ply_vcarve_2d();
+    }
+}
+
+module tunnel_serpent_ply_vcarve_2d() {
+    tunnel_serpent_vcarve_2d(panel_w, ply_h);
+}
+
+module tunnel_serpent_ply_3d(ply_color = col_ply_int) {
+    marine_ply_panel_3d(sheet_thickness, ply_color = ply_color, engrave = true) {
+        tunnel_ply_profile_2d();
+        tunnel_serpent_ply_vcarve_2d();
     }
 }
 

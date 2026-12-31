@@ -49,20 +49,20 @@ translate([1 * sheet_pitch, 0, 0]) {
         mini_ply_3d(ramp_mini_w, col_ply_ext);
 }
 
-// --- SHEET 3: Panel 3 Ext, Panel 3 Int, Panel 7 Ext (285) ---
+// --- SHEET 3: Panel 3 Ext, Panel 3 Int (Boab Grove), Panel 7 Ext (285) ---
 translate([2 * sheet_pitch, 0, 0]) {
     sheet_backdrop();
     place_large_rot([nest_col1_x, nest_row1_y]) solid_ply_3d(col_ply_ext);
-    place_large_rot([nest_col2_x, nest_row1_y]) tunnel_ply_3d(col_ply_int);
+    place_large_rot([nest_col2_x, nest_row1_y]) tunnel_boab_ply_3d(col_ply_int);
     translate([sheet_margin, nest_row2_y, 0])
         mini_ply_3d(ramp_mini_w, col_ply_ext);
 }
 
-// --- SHEET 4: Panel 4 Ext, Panel 4 Int ---
+// --- SHEET 4: Panel 4 Ext, Panel 4 Int (Rainbow Serpent) ---
 translate([3 * sheet_pitch, 0, 0]) {
     sheet_backdrop();
     place_large_rot([nest_col1_x, nest_row1_y]) solid_ply_3d(col_ply_ext);
-    place_large_rot([nest_col2_x, nest_row1_y]) tunnel_ply_3d(col_ply_int);
+    place_large_rot([nest_col2_x, nest_row1_y]) tunnel_serpent_ply_3d(col_ply_int);
 }
 
 // --- SHEET 5 (Half-Sheet 1200 x 1500 mm): Panel 5 Ext (Front Upper Railing) ---

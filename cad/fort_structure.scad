@@ -59,7 +59,8 @@ module lower_frame(is_doorway = false) {
 }
 
 // --- Lower Wall Sandwich Assembly (Local coords: +Y = outward, -Y = into tunnel) ---
-module lower_wall_assembly(is_doorway = false, explode_ply = 0) {
+// tunnel_style: "songline" (back wall), "boab" (left tunnel wall), "serpent" (right tunnel wall)
+module lower_wall_assembly(is_doorway = false, explode_ply = 0, tunnel_style = "songline") {
     // 1. Central 90x45 timber frame (Y = -22.5..+22.5)
     lower_frame(is_doorway = is_doorway);
 
@@ -72,8 +73,10 @@ module lower_wall_assembly(is_doorway = false, explode_ply = 0) {
     // 3. Interior Tunnel 18 mm Carved Marine Ply (Y = -40.5..-22.5, carved face points -Y into tunnel)
     translate([-panel_w / 2, -frame_d / 2 - explode_ply, ply_bottom_offset])
         rotate([90, 0, 0])
-            if (is_doorway) doorway_ply_3d(col_ply_int);
-            else            tunnel_ply_3d(col_ply_int);
+            if (is_doorway)                 doorway_ply_3d(col_ply_int);
+            else if (tunnel_style == "boab")    tunnel_boab_ply_3d(col_ply_int);
+            else if (tunnel_style == "serpent") tunnel_serpent_ply_3d(col_ply_int);
+            else                            tunnel_ply_3d(col_ply_int);
 }
 
 // --- Upper Railing Timber Frame (90 x 45 mm, Z = 600..1200) ---

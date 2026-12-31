@@ -13,10 +13,10 @@ platform_deck();
 
 // Lower Level (Tunnel / Cubby) — 4 Sandwich Walls (Exterior + Frame + Interior Tunnel Ply)
 // Local +Y of each wall assembly points OUTWARD from the fort center.
-translate([0, -755, 0]) rotate([0, 0, 180]) lower_wall_assembly(is_doorway = true);   // Panel 1: Front Doorway
-translate([0,  755, 0]) rotate([0, 0,   0]) lower_wall_assembly(is_doorway = false);  // Panel 2: Back Solid
-translate([-755, 0, 0]) rotate([0, 0,  90]) lower_wall_assembly(is_doorway = false);  // Panel 3: Left Solid
-translate([ 755, 0, 0]) rotate([0, 0, -90]) lower_wall_assembly(is_doorway = false);  // Panel 4: Right Solid
+translate([0, -755, 0]) rotate([0, 0, 180]) lower_wall_assembly(is_doorway = true);                          // Panel 1: Front Doorway
+translate([0,  755, 0]) rotate([0, 0,   0]) lower_wall_assembly(is_doorway = false, tunnel_style = "songline"); // Panel 2: Back Solid (Songline Int)
+translate([-755, 0, 0]) rotate([0, 0,  90]) lower_wall_assembly(is_doorway = false, tunnel_style = "boab");     // Panel 3: Left Solid (Boab Grove Int)
+translate([ 755, 0, 0]) rotate([0, 0, -90]) lower_wall_assembly(is_doorway = false, tunnel_style = "serpent");  // Panel 4: Right Solid (Serpent Int)
 
 // Upper Level (Toddler Safety Railing) — 7 External Carved Marine Ply Walls
 translate([0, -755, 0]) rotate([0, 0, 180]) upper_wall_assembly(open_w = 0);            // Panel 5: Front Solid
